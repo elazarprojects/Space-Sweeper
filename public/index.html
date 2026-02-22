@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Space Sweeper - Dev Folder Cleaner</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="background-gradients">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <main class="glass-panel">
+        <header>
+            <h1>Space <span>Sweeper</span></h1>
+            <p>Automatically scans your entire computer and safely removes heavy development folders (node_modules,
+                dist, etc.)</p>
+        </header>
+
+        <section class="controls">
+            <div class="input-group" style="justify-content: center;">
+                <button id="scanBtn" class="btn primary-btn"
+                    style="padding: 16px 48px; font-size: 1.2rem; border-radius: 100px;">
+                    <span class="btn-text">Scan Entire Computer Now</span>
+                    <div class="spinner hidden"></div>
+                </button>
+            </div>
+        </section>
+
+        <section class="stats-panel hidden" id="statsPanel">
+            <div class="stat-box">
+                <span class="stat-label">Folders Found:</span>
+                <span class="stat-value" id="foldersCount">0</span>
+            </div>
+            <div class="stat-box">
+                <span class="stat-label">Potential Space to Recover:</span>
+                <span class="stat-value highlight" id="totalSize">0 MB</span>
+            </div>
+        </section>
+
+        <section class="results-area">
+            <div class="results-header hidden" id="resultsHeader">
+                <label class="custom-checkbox select-all">
+                    <input type="checkbox" id="selectAll">
+                    <span class="checkmark"></span>
+                    Select All
+                </label>
+            </div>
+            <div id="foldersList" class="folders-grid">
+                <!-- Folders will be dynamically added here -->
+            </div>
+        </section>
+    </main>
+
+    <footer class="action-footer hidden" id="actionFooter">
+        <div class="glass-footer">
+            <div class="selection-info">
+                Selected <span id="selectedCount">0</span> of <span id="totalSelectableCount">0</span>
+            </div>
+            <button id="deleteBtn" class="btn danger-btn" disabled>
+                Clean Selected Folders
+            </button>
+        </div>
+        <div
+            style="position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%); font-size: 0.8rem; color: #94a3b8; letter-spacing: 0.5px;">
+            Developed with ❤️ by Elazar</div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
